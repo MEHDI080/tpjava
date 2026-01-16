@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<!--
+    Fichier de configuration Hibernate.
+    Il contient :
+      - les paramètres de connexion à MySQL
+      - la configuration générale d'Hibernate
+      - la liste des classes Entity mappées.
+-->
+<hibernate-configuration>
+    <session-factory>
+        <!-- Paramètres JDBC (à adapter à votre machine) -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3307/biblio_tp6?useSSL=false&amp;serverTimezone=UTC</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password"></property>
+
+        <!-- Dialecte MySQL pour générer des requêtes SQL compatibles -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Création / mise à jour automatique du schéma -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Afficher les requêtes SQL générées -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Gestion du contexte de session -->
+        <property name="hibernate.current_session_context_class">thread</property>
+
+        <!-- Déclaration des classes Entity -->
+        <mapping class="com.tp6.entity.Adherent"/>
+        <mapping class="com.tp6.entity.Departement"/>
+        <mapping class="com.tp6.entity.Gerant"/>
+        <mapping class="com.tp6.entity.Livre"/>
+        <mapping class="com.tp6.entity.Inscription"/>
+    </session-factory>
+</hibernate-configuration>
